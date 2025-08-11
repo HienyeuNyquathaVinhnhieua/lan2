@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Gà Rán Math</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif; padding: 0 20px; 
+            background-color: black;
+            color: #ffffff;
+        }
+        .on_off {
+            position: relative;
+            width: 120px;
+            height: 40px;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            border: none;
+            padding: 12px;
+            gap: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            }
+        .on_off::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            left: -4px;
+            top: -1px;
+            margin: auto;
+            width: 128px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100% );
+            z-index: -10;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+        .on_off::after {
+            content: "";
+            z-index: -1;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100% );
+            transform: translate3d(0, 0, 0) scale(0.95);
+            filter: blur(20px);
+            }
+        .on_off:hover::after {
+            filter: blur(30px);
+            }
+        .on_off:hover::before {
+            transform: rotate(-180deg);
+            }
+        .on_off:active::before {
+            scale: 0.7;
+            }
+        header {
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .container {
+            display: flex;
+            margin-top: 15px;
+        }
+        .left {
+            width: 400px;
+            height: 400px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: linear-gradient(#111, #111) padding-box,
+                        linear-gradient(90deg, #ff00cc, #3333ff) border-box;
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+
+        /* .left {
+            width: 400px;
+            height: 400px;
+            position: relative; 
+            border: 1px solid #ddd;
+        } */
+        .right {
+            flex: 1;
+            padding-left: 20px;
+        }
+        .on_off {
+            margin-top: 10px;
+            margin-left: 100px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        .img_cau1{
+            width: 300px;
+            height: 200px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- câu 1 -->
+    <div id="cau1">
+        <header>Câu 1</header>
+        </style>
+        <p class="debai cau1">Cho biết kim tự tháp Memphis tại bang Tennessee (Mỹ) có dạng hình chóp tứ giác đều với chiều cao 98 m và cạnh đáy 180 m
+        <p>Tính số đo góc nhị diện tạo bởi mặt bên và mặt đáy.</p>
+        <img src="cau1.png" alt="Kim tự tháp" class="image img_cau1">
+        <br>
+        <button class="on_off" id="btn_c1">Bật hình câu 1</button>
+        <div class="container c1">
+            <div class="left" id="canvas_c1"></div>
+            <div class="right c1">
+                <p>Gọi hình chóp tứ giác đều là \( S.ABCD \) như hình vẽ, \( O = AC \cap BD \), \( M \) là trung điểm của \( DC \).</p>
+                <p>Góc nhị diện tạo bởi mặt bên \( (SCD) \) và mặt đáy \( (ABCD) \) chính là góc \(\widehat{SMO}\).</p>
+                <p>Ta có \( SO = 98 \) (m) là chiều cao, và \( OM \) là một nửa cạnh đáy nên \( OM = \frac{180}{2} = 90 \) (m).</p>
+                <p>Xét tam giác vuông \( SMO \), ta có:</p>
+                <p>\[
+                    \tan(\widehat{SMO}) = \frac{SO}{OM} = \frac{98}{90} \approx 1.0889
+                    \]</p>
+                    <p>\[
+                        \implies \widehat{SMO} = \arctan\left(\frac{98}{90}\right) \approx 47.43^\circ.
+                        \]</p>
+                    </div>
+                </div>
+    </div>
+    
+    <!-- câu 2 -->
+    <div id="cau2">
+        <header>Câu 2</header>
+        <p class="debai cau2">Một người cần sơn các mặt của một cái bục (trừ đáy lớn) để đặt một bức tượng</p>
+        <p>Bục có dạng hình chóp cụt tứ giác đều có cạnh đáy lớn 1 m, cạnh đáy nhỏ bằng 0,7 m và cạnh bên bằng 0,7 m</p>
+        <p>Tính tổng diện tích cần sơn.</p>
+        <button class="on_off" id="btn_c2">Bật hình câu 2</button>
+        <div class="container c2">
+            <div class="left" id="canvas_c2"></div>
+            <div class="right c2">
+                <p>Tổng diện tích cần sơn bao gồm diện tích đáy nhỏ và diện tích xung quanh (4 mặt bên).</p>
+                <p><b>1. Diện tích đáy nhỏ (S<sub>đn</sub>):</b></p>
+                <p>Đáy nhỏ là hình vuông có cạnh 0,7 m.</p>
+                <p>\[ S_{đn} = 0.7 \times 0.7 = 0.49 \text{ m}^2 \]</p>
+                <p><b>2. Diện tích xung quanh (S<sub>xq</sub>):</b></p>
+                <p>Mỗi mặt bên là một hình thang cân có đáy lớn 1 m, đáy nhỏ 0,7 m và cạnh bên 0,7 m.</p>
+                <p>Để tính diện tích hình thang, ta cần tìm chiều cao \(h\) của nó (còn gọi là trung đoạn của hình chóp cụt).</p>
+                <p>Xét một mặt bên, chiều cao \(h\) là cạnh góc vuông của một tam giác vuông có cạnh huyền là cạnh bên (0,7 m) và cạnh góc vuông còn lại là \( \frac{1 - 0.7}{2} = 0.15 \) m.</p>
+                <p>\[ h = \sqrt{0.7^2 - 0.15^2} = \sqrt{0.49 - 0.0225} = \sqrt{0.4675} \approx 0.6837 \text{ m} \]</p>
+                <p>Diện tích một mặt bên là:</p>
+                <p>\[ S_{mb} = \frac{(1 + 0.7) \times h}{2} = \frac{1.7 \times 0.6837}{2} \approx 0.5812 \text{ m}^2 \]</p>
+                <p>Diện tích xung quanh là 4 lần diện tích một mặt bên:</p>
+                <p>\[ S_{xq} = 4 \times S_{mb} = 4 \times 0.5812 = 2.3248 \text{ m}^2 \]</p>
+                <p><b>3. Tổng diện tích cần sơn (S<sub>tổng</sub>):</b></p>
+                <p>\[ S_{tổng} = S_{đn} + S_{xq} = 0.49 + 2.3248 = 2.8148 \text{ m}^2 \]</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- câu 3 -->
+    <div id="cau3">
+        <header>Câu 3</header>
+        <p class="debai cau3">Hai mái nhà trong hình bên dưới là hai hình chữ nhật. Giả sử AB = 4,8 m; OA = OB = 2,8 m; 4 m</p>
+        <p>a. Tính (gần đúng) số đo của góc nhị diện tạo bởi hai nửa mặt phẳng tương ứng chứa hai mái nhà</p>
+        <p>b. Chứng minh rằng mặt phẳng (OAB) vuông góc với mặt đất phẳng</p>
+        <p>Lưu ý: Đường giao giữa hai mái (đường nóc) song song với mặt đất</p>
+        <button class="on_off" id="btn_c3">Bật hình câu 3</button>
+        <div class="container c3">
+            <div class="left" id="canvas_c3"></div>
+            <div class="right c3">
+                <p>a. Vì hai mái nhà là hai hình chữ nhật nên góc nhị diện tạo bởi hai nửa mặt phẳng tương ứng chứa hai mái nhà trong hình là góc \( \widehat{AOB} \).</p>
+                <p>
+                    Áp dụng định lý Cosin trong tam giác \( AOB \) ta có:  
+                    \[
+                    \cos \widehat{AOB} = \frac{OA^2 + OB^2 - AB^2}{2 \cdot OA \cdot OB} 
+                    = \frac{2,8^2 + 4^2 - 4,8^2}{2 \cdot 2,8 \cdot 4} 
+                    = \frac{1}{28} \Rightarrow \widehat{AOB} \approx 88^\circ
+                    \]
+                </p>
+                <p>
+                    b. Gọi đường giao giữa hai mái (đường nóc) là \( OO' \).  
+                    Ta có \( OO' \perp OA \), \( OO' \perp OB \) \(\Rightarrow\) \( OO' \perp (OAB) \).
+                </p>
+                <p>
+                    Mà OO' song song với mặt đất và không nằm trong mặt đất nên mặt phẳng \( (OAB) \) vuông góc với mặt đất phẳng.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- câu 4 -->
+    <div id="cau4">
+        <header>Câu 4</header>
+        <p>Trên mặt đất phẳng, người ta dựng một cây cột <em>AB</em> có chiều dài bằng 10&nbsp;m và tạo với mặt đất góc 80&deg;</p>
+        <p>Tại một thời điểm dưới ánh sáng mặt trời, bóng <em>BC</em> của cây cột trên mặt đất dài 12&nbsp;m và tạo với cây cột một góc bằng 120&deg; (tức là &ang;ABC = 120&deg;).</p>
+        <p>Tính góc giữa mặt đất và đường thẳng chứa tia sáng mặt trời tại thời điểm nói trên ?</p>
+        <button class="on_off" id="btn_c4">Bật hình câu 4</button>
+        <div class="container c4">
+            <div class="left" id="canvas_c4"></div>
+            <div class="right c4">
+                <p>Sử dụng chuột để xoay, kéo và phóng to/thu nhỏ mô hình.</p>
+                <p>Gọi \( H \) là hình chiếu vuông góc của \( A \) lên mặt đất \(\Rightarrow AH \perp\) mặt đất. </p>
+                <p>Vì góc giữa \( AB \) và mặt đất là \( 80^\circ \) nên \( \widehat{ABH} = 80^\circ \).</p>
+                <p>Vì \( AH \) vuông góc với mặt đất nên \( AH \perp BH \)\(\Rightarrow AH = AB \cdot \sin 80^\circ = 10 \cdot \sin 80^\circ\).</p>
+                <p>\( AC = \sqrt{AB^2 + BC^2 - 2 \cdot AB \cdot BC \cdot \cos 120^\circ}   = \sqrt{10^2 + 12^2 - 2 \cdot 10 \cdot 12 \cdot \cos 120^\circ}  = 2\sqrt{91} \).</p>
+                <p>Vì \( H \) là hình chiếu vuông góc của \( A \) lên mặt đất nên góc giữa \( AC \) và mặt đất là \( \widehat{ACH} \). </p> 
+                <p>Vì \( AH \) vuông góc với mặt đất nên \( AH \perp HC \).</p>
+                <p>\(\sin \widehat{ACH} = \frac{AH}{AC} = \frac{10 \cdot \sin 80^\circ}{2\sqrt{91}} \Rightarrow \widehat{ACH} \approx 31^\circ 4'\).</p>
+                <p>Vậy góc giữa mặt đất và đường thẳng chứa tia sáng mặt trời tại thời điểm nói trên khoảng \( 31^\circ 4' \).</p>
+            </div>
+        </div>
+    </div>
+        
+    <!-- câu 5 -->
+    <div id="cau5">
+        <header>Câu 5</header>
+        <p>Tòa nhà <em>Puerta de Europa</em> ở Tây Ban Nha có hình dạng là một khối hộp xiên.</p>
+        <p>Sử dụng công cụ đo đạc của phần mềm Google Earth Pro đo được chiều cao tòa nhà là \(115\ \text{m}\),</p> 
+        <p>đáy tòa nhà là một hình vuông có cạnh bằng \(35\ \text{m}\), chiều dài cạnh bên bằng \(117\ \text{m}\).</p>
+        <p>Biết rằng có hai mặt bên vuông góc với mặt đất. Hỏi: <strong>tính khoảng cách giữa hai mặt bên còn lại</strong> 
+        (với kết quả làm tròn đến hàng phần mười)
+        </p>
+        <button class="on_off" id="btn_c5">Bật hình câu 5</button>
+        <div class="container c5">
+            <div class="left" id="canvas_c5"></div>
+            <div class="right c5">
+                <h2>Mô tả</h2>
+                <p>Sử dụng chuột để xoay, kéo và phóng to/thu nhỏ mô hình.</p>
+                <p>Theo giả thiết \( (BCC'B') \perp (ABCD) \), \( (BCC'B') \cap (ABCD) = BC \), mà \( CD \perp BC \) nên suy ra \( CD \perp (BCC'B') \). </p>
+                <p>Từ đó ta có \( (BCC'B') \perp (CDD'C') \).</p>
+                <p>Kẻ \( BK \perp CC' \), \( C'H \perp BC \Rightarrow BK \perp (CDD'C') \).</p>
+                <p>Vậy \( C'H \perp (ABCD) \). Theo giả thiết \( BC = 35 \), \( CC' = 117 \), \( C'H = 115 \).</p>
+                <p>\[d\big((ABB'A'); (CDD'C')\big) = d\big(B; (CDC'D')\big) = BK = \frac{BC \cdot C'H}{CC'} = \frac{35 \cdot 115}{117} \approx 34.4 \ \text{(m)}.\]</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- câu 6 -->
+    <div id="cau6">
+        <header>Câu 6</header>
+        <p>Người ta định đào một cái hầm có dạng hình chóp cụt tứ giác đều, có hai cạnh đáy lần lượt là \(14 \ \text{m}\) và \(10 \ \text{m}\). </p> 
+        <p>Mặt bên tạo với đáy nhỏ thành một góc nhị diện có số đo bằng \(135^\circ\).  </p>
+        <p>Tính số mét khối đất cần phải di chuyển ra khỏi hầm.</p>
+        <button class="on_off" id="btn_c6">Bật hình câu 6</button>
+        <div class="container c6">
+            <div class="left" id="canvas_c6"></div>
+            <div class="right c6">
+                <h2>Mô tả</h2>
+                <p>Sử dụng chuột để xoay, kéo và phóng to/thu nhỏ mô hình.</p>
+                <p>Gọi \( O, O', M, M' \) lần lượt là tâm hai đáy và trung điểm hai cạnh đáy lớn và đáy nhỏ tương ứng.</p>
+                <p>Vẽ đường cao \( MH \) của hình thang vuông \( OMM'O' \).
+                <p>Ta có: \( \widehat{MM'O} = 135^\circ \), \( \widehat{M'MO} = 45^\circ \).</p>
+                <p>\( OO' = HM = (OM - O'M') \cdot \tan \widehat{M'MO} = (7 - 5) \cdot \tan 45^\circ = 2 \).</p>
+                <p> \[V = \frac{1}{3} \cdot h \cdot \left( S + \sqrt{SS'} + S' \right) = \frac{1}{3} \cdot 2 \cdot \left( 14^2 + 14 \cdot 10 + 10^2 \right) \approx 290.7 \ (\text{m}^3)\]</p>
+                <p>Vậy cần phải di chuyển ra khỏi hầm khoảng \( 290.7 \ \text{m}^3 \).</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- câu nnn -->
+    <div>
+        <header>Câu nnn</header>
+        <p>Mô hình một ngôi nhà.</p>
+        <button class="on_off" id="btn_cnnn">Bật hình câu nnn</button>
+        <div class="container cnnn">
+            <div class="left" id="canvas_cnnn"></div>
+            <div class="right cnnn">
+                <h2>Mô tả</h2>
+                <p>Sử dụng chuột để xoay, kéo và phóng to/thu nhỏ mô hình.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Tải thư viện Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- DÒNG ĐƯỢC THÊM VÀO ĐỂ SỬA LỖI -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Tải file logic chính của bạn -->
+    <script src="main.js"></script>
+</body>
+</html>
